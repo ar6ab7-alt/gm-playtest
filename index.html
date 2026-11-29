@@ -38,7 +38,7 @@
   </div>
   <div id="rotate" class="overlay"><h2>دوّر الهاتف أفقيًا</h2></div>
   <button id="update" onclick="location.reload()">يتوفر تحديث — اضغط للتحميل</button>
-  <div id="build">20261129-0217</div>
+  <div id="build">20261129-0322</div>
   <script>
     if ("serviceWorker" in navigator) {
       var hadController = !!navigator.serviceWorker.controller;
@@ -55,18 +55,19 @@
 
     var canvas = document.getElementById("unity-canvas");
     var config = {
-      dataUrl: "Build/fd7516fed36ca46d28c66f46be72024f.data.unityweb",
-      frameworkUrl: "Build/03a1282280296a9e9a11736e0396b2a1.framework.js.unityweb",
-      codeUrl: "Build/6d34cc73f0de48f1d3f3522c6d167cdc.wasm.unityweb",
+      dataUrl: "Build/ca2e726a28b3a0c067481bc7713fe4aa.data.unityweb",
+      frameworkUrl: "Build/8d2c78e15297c9920b30fca92c957a29.framework.js.unityweb",
+      codeUrl: "Build/57dd7f2ed18d37d7aea3311bd73cefce.wasm.unityweb",
       streamingAssetsUrl: "StreamingAssets",
       companyName: "DefaultCompany",
       productName: "GM",
       productVersion: "1.0",
       // Cap the backing resolution: 3x iPhone screens would triple the fill cost and heat.
-      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2)
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5),
+      webglContextAttributes: { antialias: false, powerPreference: "low-power" }
     };
     var script = document.createElement("script");
-    script.src = "Build/d04adf4e9da6e3fa065a934406ca5bfb.loader.js";
+    script.src = "Build/eb359b078f935bbabc627991993216e9.loader.js";
     script.onload = function () {
       createUnityInstance(canvas, config, function (p) { document.getElementById("fill").style.width = (p * 100) + "%"; })
         .then(function () { document.getElementById("loading").style.display = "none"; canvas.focus(); })
