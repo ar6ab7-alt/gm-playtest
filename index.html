@@ -38,7 +38,7 @@
   </div>
   <div id="rotate" class="overlay"><h2>دوّر الهاتف أفقيًا</h2></div>
   <button id="update" onclick="location.reload()">يتوفر تحديث — اضغط للتحميل</button>
-  <div id="build">20261129-0809</div>
+  <div id="build">20261129-2153</div>
   <script>
     if ("serviceWorker" in navigator) {
       var hadController = !!navigator.serviceWorker.controller;
@@ -55,9 +55,9 @@
 
     var canvas = document.getElementById("unity-canvas");
     var config = {
-      dataUrl: "Build/d0e14da23b97f77862cdc97bb7db4938.data.unityweb",
-      frameworkUrl: "Build/f7836a3c2d26cd455059c1d78db57479.framework.js.unityweb",
-      codeUrl: "Build/c8dce6d1b26af96339e48f42db845ddd.wasm.unityweb",
+      dataUrl: "Build/0b77605a06cc5258e83bbb1d51c2de7f.data.unityweb",
+      frameworkUrl: "Build/5c97ec8916c776f2bbd7c2c111576cb4.framework.js.unityweb",
+      codeUrl: "Build/c3afe68a096e52128989f2e393afd986.wasm.unityweb",
       streamingAssetsUrl: "StreamingAssets",
       companyName: "DefaultCompany",
       productName: "GM",
@@ -67,7 +67,7 @@
       webglContextAttributes: { antialias: false, powerPreference: "low-power" }
     };
     var script = document.createElement("script");
-    script.src = "Build/d45df6d2a4548a2051345e2827d39828.loader.js";
+    script.src = "Build/0ff7fbe0c930852b3b51bd4b757d172a.loader.js";
     script.onload = function () {
       createUnityInstance(canvas, config, function (p) { document.getElementById("fill").style.width = (p * 100) + "%"; })
         .then(function () { document.getElementById("loading").style.display = "none"; canvas.focus(); })
