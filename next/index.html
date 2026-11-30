@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="GM">
+  <meta name="theme-color" content="#dbe4ea">
+  <meta name="robots" content="noindex, nofollow">
+  <title>GM - نسخة تجريبية</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #dbe4ea;
+      font-family: -apple-system, "Noto Naskh Arabic", sans-serif; color: #1a3d4d; touch-action: none;
+      -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; overscroll-behavior: none; }
+    #frame { position: fixed; inset: 0; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); box-sizing: border-box; }
+    #unity-canvas { display: block; width: 100%; height: 100%; background: #dbe4ea; touch-action: none; }
+    .overlay { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; box-sizing: border-box; background: #dbe4ea; }
+    #bar { width: min(60vw, 280px); height: 8px; border-radius: 4px; background: #c2d8df; overflow: hidden; margin-top: 16px; }
+    #fill { width: 0; height: 100%; background: #29a8c2; }
+    #rotate { display: none; z-index: 5; }
+    #update { display: none; position: fixed; z-index: 6; left: 50%; transform: translateX(-50%); bottom: calc(10px + env(safe-area-inset-bottom));
+      background: #29a8c2; color: #fff; border: 0; border-radius: 20px; padding: 10px 18px; font-size: 15px; font-family: inherit; }
+    #build { position: fixed; z-index: 4; left: calc(6px + env(safe-area-inset-left)); bottom: calc(2px + env(safe-area-inset-bottom)); font-size: 10px; color: #6a8792; pointer-events: none; direction: ltr; }
+    @media (orientation: portrait) { #rotate { display: flex; } }
+  </style>
+</head>
+<body>
+  <div id="frame"><canvas id="unity-canvas" tabindex="-1"></canvas></div>
+  <div id="loading" class="overlay">
+    <h2>GM</h2>
+    <div id="status">جارٍ التحميل…</div>
+    <div id="bar"><div id="fill"></div></div>
+    <p style="font-size:13px;max-width:320px">للعب بملء الشاشة: زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».</p>
+  </div>
+  <div id="rotate" class="overlay"><h2>دوّر الهاتف أفقيًا</h2></div>
+  <button id="update" onclick="location.reload()">يتوفر تحديث — اضغط للتحميل</button>
+  <div id="build">20261130-0732</div>
+  <script>
+    // AP-04: the same build serves two fixed links. /next/ is the cumulative trial (every trial flag on).
+    if (location.pathname.indexOf("/next/") >= 0) document.getElementById("build").textContent += " · تجربة";
+  </script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      var hadController = !!navigator.serviceWorker.controller;
+      navigator.serviceWorker.register("sw.js").then(function (reg) {
+        reg.update();
+        document.addEventListener("visibilitychange", function () { if (!document.hidden) reg.update(); });
+      });
+      navigator.serviceWorker.addEventListener("controllerchange", function () {
+        if (hadController) document.getElementById("update").style.display = "block";
+      });
+    }
+    document.addEventListener("touchmove", function (e) { e.preventDefault(); }, { passive: false });
+    document.addEventListener("gesturestart", function (e) { e.preventDefault(); });
+
+    var canvas = document.getElementById("unity-canvas");
+    var config = {
+      dataUrl: "Build/1696ec14986550c5da1392fb66f93ea4.data.unityweb",
+      frameworkUrl: "Build/618e0660d3aeb77c420b3b96dceea143.framework.js.unityweb",
+      codeUrl: "Build/4f0de2b12db4836949e2d61b784d4afc.wasm.unityweb",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "DefaultCompany",
+      productName: "GM",
+      productVersion: "1.0",
+      // Cap the backing resolution: 3x iPhone screens would triple the fill cost and heat.
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5),
+      webglContextAttributes: { antialias: false, powerPreference: "low-power" }
+    };
+    var script = document.createElement("script");
+    script.src = "Build/dcf7366a54acf8fe6ecaf308441de6c6.loader.js";
+    script.onload = function () {
+      createUnityInstance(canvas, config, function (p) { document.getElementById("fill").style.width = (p * 100) + "%"; })
+        .then(function () { document.getElementById("loading").style.display = "none"; canvas.focus(); })
+        .catch(function (e) { document.getElementById("status").textContent = "تعذر التشغيل: " + e; });
+    };
+    script.onerror = function () { document.getElementById("status").textContent = "تعذر تحميل اللعبة. تحقق من الاتصال وأعد المحاولة."; };
+    document.body.appendChild(script);
+  </script>
+</body>
+</html>
