@@ -1,6 +1,6 @@
 // Updates: index.html and this worker are always fetched from the network first, so a new upload at the same
 // link replaces the old build. Build files have content-hashed names and are cached for offline replays.
-const BUILD = "20261201-2238";
+const BUILD = "20261202-1311";
 const CACHE = "gm-" + BUILD;
 
 self.addEventListener("install", () => self.skipWaiting());
