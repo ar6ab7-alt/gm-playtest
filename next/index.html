@@ -38,7 +38,7 @@
   </div>
   <div id="rotate" class="overlay"><h2>دوّر الهاتف أفقيًا</h2></div>
   <button id="update" onclick="location.reload()">يتوفر تحديث — اضغط للتحميل</button>
-  <div id="build">20261202-1940</div>
+  <div id="build">20261202-2103</div>
   <script>
     // AP-04: the same build serves two fixed links. /next/ is the cumulative trial (every trial flag on).
     if (location.pathname.indexOf("/next/") >= 0) document.getElementById("build").textContent += " · تجربة";
@@ -59,9 +59,9 @@
 
     var canvas = document.getElementById("unity-canvas");
     var config = {
-      dataUrl: "Build/b98dfc725d5ead8e8a631ffa661184ef.data.unityweb",
-      frameworkUrl: "Build/6a4218beee5febe1b19037142ddf0ab0.framework.js.unityweb",
-      codeUrl: "Build/2e1d23a24a44fe3c9c8cfafe5f7a53fe.wasm.unityweb",
+      dataUrl: "Build/98720dee92675e821d61288be42c33db.data.unityweb",
+      frameworkUrl: "Build/21ebbbe6680d9dfad051be0c83a6779a.framework.js.unityweb",
+      codeUrl: "Build/b3bb90e0d7ab38ccfc92d8d238f3d307.wasm.unityweb",
       streamingAssetsUrl: "StreamingAssets",
       companyName: "DefaultCompany",
       productName: "GM",
@@ -71,7 +71,7 @@
       webglContextAttributes: { antialias: false, powerPreference: "low-power" }
     };
     var script = document.createElement("script");
-    script.src = "Build/e0a75a7fd60fd15f5203703ca684edf7.loader.js";
+    script.src = "Build/7e227d5c6c2880a4e0a7d5aa8c5a0dae.loader.js";
     script.onload = function () {
       createUnityInstance(canvas, config, function (p) { document.getElementById("fill").style.width = (p * 100) + "%"; })
         .then(function () { document.getElementById("loading").style.display = "none"; canvas.focus(); })
